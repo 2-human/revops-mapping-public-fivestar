@@ -2,7 +2,10 @@
  * Every value is a --hub-* token. Brand colours are set once under the governed token names (library/design/colors,
  * see library/patterns/branding-atomization.md) and the --hub-* brand names alias them. hub.config.js overrides the light
  * set through `tokens` and the dark set through `tokensDark`. Everything else is a chassis token: status, chart series,
- * card, sizes and the accent tint, which waits for the library's tint scale (library/design/INDEX.md). */
+ * card, sizes and the accent tint, which waits for the library's tint scale (library/design/INDEX.md).
+ * The top bar reads optional tokens, unset by default so it follows the card colours as before: --hub-bar (background),
+ * --hub-on-bar (text and controls), --hub-on-bar-mute, --hub-bar-line (rule and control borders), --hub-bar-ctl (control fill)
+ * and --hub-bar-hover. Config keys bar, onBar, onBarMute, barLine, barCtl, barHover set them, light and dark. */
 :root{color-scheme:light;
   --surface-base:#f7f7f5;--surface-tint:#f0efeb;--rule:#e3e3df;--text-default:#1c1d21;--text-soft:#5e6068;--neutral-deep:#111114;--primary-deep:#3f4bd0;
   --hub-bg:var(--surface-base);--hub-soft:var(--surface-tint);--hub-line:var(--rule);--hub-ink:var(--text-default);--hub-mute:var(--text-soft);
@@ -36,10 +39,10 @@ html:has(.app-body){overflow:hidden}
 .hub-status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:var(--hub-head);color:var(--hub-bg);border-radius:8px;font-size:13px;padding:0;max-width:90vw}
 .hub-status:not(:empty){padding:8px 14px}
 /* top bar */
-.app-bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--hub-card);border-bottom:1px solid var(--hub-line);min-width:0;position:relative;z-index:50}
-.app-menu{display:none;padding:0;width:36px;height:34px;font-size:18px;line-height:1;border:1px solid var(--hub-line);background:var(--hub-card);color:var(--hub-head);border-radius:7px;cursor:pointer}
-.app-body .brand{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15px;color:var(--hub-head);text-decoration:none;white-space:nowrap;min-width:0}
-.brand small{font-weight:400;font-size:12px;color:var(--hub-mute);overflow:hidden;text-overflow:ellipsis}
+.app-bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--hub-bar,var(--hub-card));color:var(--hub-on-bar,var(--hub-ink));border-bottom:1px solid var(--hub-bar-line,var(--hub-line));min-width:0;position:relative;z-index:50}
+.app-menu{display:none;padding:0;width:36px;height:34px;font-size:18px;line-height:1;border:1px solid var(--hub-bar-line,var(--hub-line));background:var(--hub-bar-ctl,var(--hub-card));color:var(--hub-on-bar,var(--hub-head));border-radius:7px;cursor:pointer}
+.app-body .brand{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15px;color:var(--hub-on-bar,var(--hub-head));text-decoration:none;white-space:nowrap;min-width:0}
+.brand small{font-weight:400;font-size:12px;color:var(--hub-on-bar-mute,var(--hub-mute));overflow:hidden;text-overflow:ellipsis}
 .brand img,.brand svg{height:22px;width:auto;align-self:center}
 .bar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .topbtn,.btn{font:inherit;font-size:13px;border:1px solid var(--hub-line);background:var(--hub-card);color:var(--hub-ink);border-radius:7px;padding:5px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -51,6 +54,15 @@ html:has(.app-body){overflow:hidden}
 .seg button[aria-pressed="true"]{background:var(--hub-accent);color:var(--hub-on-accent)}
 .bar-field{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--hub-mute)}
 .bar-field select{font:inherit;font-size:12.5px;border:1px solid var(--hub-line);border-radius:6px;background:var(--hub-card);color:var(--hub-ink);padding:4px 6px}
+/* the same controls on the bar, on the bar tokens; each falls back to the colour it had before them. :where() keeps each rule
+ * at the specificity of the plain rule above, so a skin rule for these controls still wins on load order, as before 1.4.0 */
+:where(.app-bar) .topbtn,:where(.app-bar) .btn,:where(.app-bar) .bar-field select{background:var(--hub-bar-ctl,var(--hub-card));color:var(--hub-on-bar,var(--hub-ink));border-color:var(--hub-bar-line,var(--hub-line))}
+:where(.app-bar) .topbtn:hover,:where(.app-bar) .btn:hover{background:var(--hub-bar-hover,var(--hub-soft))}
+:where(.app-bar) .btn[aria-pressed="true"]{background:var(--hub-accent-soft);border-color:var(--hub-accent);color:var(--hub-head)}
+:where(.app-bar) .seg{border-color:var(--hub-bar-line,var(--hub-line))}
+:where(.app-bar) .seg button{background:var(--hub-bar-ctl,var(--hub-card));color:var(--hub-on-bar-mute,var(--hub-mute))}
+:where(.app-bar) .seg button[aria-pressed="true"]{background:var(--hub-accent);color:var(--hub-on-accent)}
+:where(.app-bar) .bar-field{color:var(--hub-on-bar-mute,var(--hub-mute))}
 /* panels */
 .app-grid{flex:1 1 auto;display:grid;grid-template-columns:var(--hub-nav-w) minmax(0,1fr);min-height:0}
 .app-nav{background:var(--hub-card);border-right:1px solid var(--hub-line);overflow:auto;padding:10px 10px 40px;min-height:0}
@@ -64,6 +76,9 @@ html:has(.app-body){overflow:hidden}
 .tree .tog{flex:0 0 auto;width:20px;height:24px;border:0;background:none;color:var(--hub-mute);cursor:pointer;font-size:9px;padding:0;transition:transform .12s}
 .tree .tog[aria-expanded="true"]{transform:rotate(90deg)}.tree .tog.leaf{visibility:hidden}
 .tree .cnt,.cnt{font-size:11px;color:var(--hub-mute);font-variant-numeric:tabular-nums;padding-right:6px}
+.nav-foot{margin-top:16px;padding:10px 6px 0;border-top:1px solid var(--hub-line);font-size:12px;color:var(--hub-mute);overflow-wrap:anywhere}
+.nav-foot>div+div{margin-top:8px}
+.hub-account{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}.hub-account .linkbtn{font-size:12px;padding:0}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--hub-line)}
 .dot.ok{background:var(--hub-ok)}.dot.warn{background:var(--hub-warn)}.dot.bad{background:var(--hub-bad)}.dot.on{background:var(--hub-accent)}
 .app-main{position:relative;overflow:auto;min-width:0;min-height:0;padding:20px 28px 60px;transition:margin-right .18s ease;outline:none}
@@ -81,7 +96,7 @@ html:has(.app-body){overflow:hidden}
 .drawer-head h2{margin:0;font-size:16px;overflow-wrap:anywhere}
 .drawer-sub{font-size:12.5px;color:var(--hub-mute)}
 .drawer-close{border:0;background:none;padding:0 4px;font-size:24px;line-height:1;cursor:pointer;color:var(--hub-mute)}
-.drawer-body{flex:1 1 auto;overflow:auto;padding:0 16px 24px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.drawer-body{flex:1 1 auto;overflow:auto;padding:0 16px 24px;font-size:13px;line-height:1.55;overflow-wrap:anywhere;container:hub-drawer/inline-size}
 .dtabs{position:sticky;top:0;background:var(--hub-card);display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--hub-line);margin:0 -16px 12px;padding:0 12px;z-index:1}
 .dtabs button{font:inherit;font-size:13px;border:0;background:none;color:var(--hub-mute);padding:9px 10px 8px;border-bottom:2px solid transparent;cursor:pointer}
 .dtabs button[aria-selected="true"]{color:var(--hub-head);border-bottom-color:var(--hub-accent);font-weight:600}
@@ -92,7 +107,7 @@ html:has(.app-body){overflow:hidden}
 .bc-item{position:relative;display:inline-flex;align-items:center;max-width:100%}
 .bc-item>a{color:var(--hub-mute);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42ch}
 .bc-item>a:hover{color:var(--hub-ink);text-decoration:underline}.bc-item.last>a{color:var(--hub-head);font-weight:600}
-.bc-dd{width:20px;height:20px;margin-left:1px;border:0;border-radius:4px;background:none;cursor:pointer;color:inherit;font-size:9px;padding:0}
+.bc-dd{width:24px;height:24px;margin-left:1px;border:0;border-radius:4px;background:none;cursor:pointer;color:inherit;font-size:9px;padding:0}
 .bc-dd:hover,.bc-dd[aria-expanded="true"]{background:var(--hub-soft)}
 .bc-menu{position:absolute;left:0;top:100%;z-index:40;min-width:230px;max-width:min(360px,80vw);background:var(--hub-card);border:1px solid var(--hub-line);border-radius:8px;box-shadow:0 6px 20px var(--hub-shadow);padding:6px}
 .bc-filter{width:100%;font:inherit;font-size:12.5px;padding:5px 7px;border:1px solid var(--hub-line);border-radius:5px;margin-bottom:4px;background:var(--hub-bg);color:var(--hub-ink)}
@@ -118,6 +133,30 @@ html:has(.app-body){overflow:hidden}
 .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl tr[data-d]{cursor:pointer}.tbl tr[data-d]:hover td{background:var(--hub-soft)}
 .tbl tr.sel td,.sel{background:var(--hub-accent-soft)}
+/* tables in a drawer or the menu foot (since 1.5.0): those boxes break text anywhere, so a long word can't widen them, but in a
+ * table that let a column shrink to one letter. A cell breaks between words, and inside a word only when the word alone is
+ * wider than the cell; a link or code may still break anywhere, and a heading stays on one line. A wide table scrolls. */
+.drawer-body :is(td,th),.nav-foot :is(td,th){overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.drawer-body td :is(a,code),.nav-foot td :is(a,code){overflow-wrap:anywhere}
+.drawer-body th,.nav-foot th{white-space:nowrap}
+/* table.stack (Hub.parts.table(…, { stack: true }), or the class on any table): with less than 560 px of room, in a drawer or
+ * on a phone, each row is a card and each cell shows its column name, from data-label (Hub.labelTables) */
+@container hub-drawer (max-width:560px){
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack{border:0;background:none}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  table.stack tr{border:1px solid var(--hub-line);border-radius:8px;margin:0 0 8px;padding:6px 10px;background:var(--hub-card)}
+  table.stack td,table.stack td.num{border:0;padding:3px 0;text-align:left;white-space:normal}
+  table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--hub-mute)}
+}
+@media (max-width:600px){
+  .app-main table.stack,.app-main table.stack tbody,.app-main table.stack tr,.app-main table.stack td{display:block;width:auto}
+  .app-main table.stack{border:0;background:none}
+  .app-main table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .app-main table.stack tr{border:1px solid var(--hub-line);border-radius:8px;margin:0 0 8px;padding:6px 10px;background:var(--hub-card)}
+  .app-main table.stack td,.app-main table.stack td.num{border:0;padding:3px 0;text-align:left;white-space:normal}
+  .app-main table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--hub-mute)}
+}
 .empty{color:var(--hub-mute);padding:10px 0}
 .notfound{max-width:60ch}.notfound code{font-family:var(--hub-mono);background:var(--hub-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .chip{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;padding:1px 7px;border-radius:999px;background:var(--hub-soft);color:var(--hub-mute);margin-right:4px;white-space:nowrap;border:0}
@@ -139,14 +178,20 @@ html:has(.app-body){overflow:hidden}
   .app-body{height:auto;overflow:visible;display:block}.app-grid{display:block}
   .app-main,.app-nav{overflow:visible}.app-main{padding:0;margin:0!important}
   .app-nav,.app-drawer,.app-scrim,.app-menu,.bar-right,.hub-skip,.hub-status,.bc-dd,.search,.tk-tools{display:none!important}
+  /* the review widget's chrome (Hub.reviewChrome: data-rw-chrome since review-widget 1.8.0, and the older root classes) and
+   * anything it marks to skip; the classes it puts on content (anchors, highlights) stay */
+  [data-rw-chrome],.review-sidebar,.review-sidebar-toggle,.review-toggle,.review-toggle-btn,.review-banner,.review-floating-pill,.review-pill-container,.review-modal,.review-modal-backdrop,.review-modal-overlay,.review-toast,.rw-dots,[data-review-skip]{display:none!important}
+  .app-main .scroll,.app-main .table-scroll{overflow:visible}   /* a scrolling box prints as one block; visible lets a long table run on */
+  .app-main tr,.app-main .tile,.app-main h1,.app-main h2,.app-main h3{break-inside:avoid}
+  .app-main h1,.app-main h2,.app-main h3{break-after:avoid}
 }
-/* the shared gate's form, on the hub's tokens; the markup is in chassis/index.gated.html */
+/* the gate's form, on the hub's tokens; the markup is in chassis/index.gated.html (password) and index.key-gated.html (email) */
 #gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--hub-bg);color:var(--hub-ink)}
 #gate[hidden]{display:none}#gate [hidden]{display:none}
 #gate-form{width:100%;max-width:380px;background:var(--hub-card);border:1px solid var(--hub-line);border-radius:14px;padding:28px 24px}
 #gate-form h1{margin:0 0 6px;font-size:20px;color:var(--hub-head)}#gate-form p{margin:0 0 18px;color:var(--hub-mute);font-size:14px}
 #gate-form label{display:block;margin-bottom:4px;font-size:14px}
-#gate-pw{width:100%;min-height:44px;padding:10px 12px;font:inherit;border:1px solid var(--hub-line);border-radius:8px;background:var(--hub-bg);color:var(--hub-ink)}
+#gate-pw,#gate-input{width:100%;min-height:44px;padding:10px 12px;font:inherit;border:1px solid var(--hub-line);border-radius:8px;background:var(--hub-bg);color:var(--hub-ink)}
 #gate-form button[type=submit]{width:100%;min-height:44px;margin-top:12px;font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--hub-accent);color:var(--hub-on-accent);cursor:pointer}
 #gate-form button:disabled{opacity:.6;cursor:wait}#gate-msg{min-height:1.5em;margin:12px 0 0;color:var(--hub-bad);font-size:14px}
-#gate-retry{margin-top:12px;font:inherit;background:none;border:0;padding:0;color:var(--hub-ink);text-decoration:underline;cursor:pointer}
+#gate-retry,#gate-out{margin-top:12px;font:inherit;background:none;border:0;padding:0;color:var(--hub-ink);text-decoration:underline;cursor:pointer}

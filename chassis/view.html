@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- The public page of a share (M14, since 1.5.0): one hub page or a set of them, open without sign-in. A plain shell: this page
+     and view.js hold no hub data; the copy is read by the token after the #. tools/public-page.mjs writes the hub's view.html from
+     this file with the link preview from config public.preview. Crawlers never see the token, so the preview is the hub's, never
+     a share's; like the gate's labels it names no system and no person. -->
+<title>Shared pages</title>
+<meta name="description" content="Pages shared from a hub. They open without sign-in.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shared pages">
+<meta property="og:description" content="Pages shared from a hub. They open without sign-in.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="chassis/hub-core.css">
+<link rel="stylesheet" href="chassis/hub-modules.css">
+<link rel="stylesheet" href="chassis/modules/public-view.css">
+</head>
+<body class="app-body pv-public">
+<a class="hub-skip" id="app-skip" href="#app-main" data-skip></a>
+<header class="app-bar" id="app-bar">
+  <span class="brand" id="app-brand"></span>
+  <div class="bar-right" id="app-right"><button type="button" class="topbtn" id="pv-copy" hidden></button><button type="button" class="topbtn" id="pv-print" hidden></button></div>
+</header>
+<div class="app-grid">
+  <nav class="pv-menu" id="pv-menu" hidden></nav>
+  <main class="app-main" id="app-main" tabindex="-1"></main>
+</div>
+<div class="app-scrim" id="app-scrim" hidden></div>
+<aside class="app-drawer" id="app-drawer" aria-hidden="true" aria-labelledby="drawer-title" inert>
+  <div class="drawer-head">
+    <div class="drawer-id"><h2 id="drawer-title"></h2><div class="drawer-sub" id="drawer-sub"></div></div>
+    <button class="drawer-close" id="drawer-close" type="button">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<script src="hub.config.js"></script>
+<script src="firebase-config.js"></script>
+<script src="chassis/view.js"></script>
+</body>
+</html>

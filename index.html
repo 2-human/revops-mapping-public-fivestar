@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Hub</title>
-<link rel="stylesheet" href="chassis/hub-core.css?v=ddd5946fb4">
-<link rel="stylesheet" href="chassis/hub-modules.css?v=7d84d23954">
+<link rel="stylesheet" href="chassis/hub-core.css?v=40a17716c3">
+<link rel="stylesheet" href="chassis/hub-modules.css?v=302339a800">
 </head>
 <body class="app-body">
-<a class="hub-skip" id="app-skip" href="#" data-skip></a>
+<a class="hub-skip" id="app-skip" href="#app-main" data-skip></a>
 <header class="app-bar" id="app-bar">
   <button class="app-menu" id="app-menu" type="button" aria-expanded="false" aria-controls="app-nav">&#9776;</button>
   <a class="brand" id="app-brand" href="#"></a>
@@ -37,14 +37,15 @@
   <form id="gate-form" autocomplete="off">
     <h1 id="gate-title"></h1>
     <p id="gate-prompt"></p>
-    <label for="gate-pw" id="gate-label"></label>
-    <input id="gate-pw" type="password" required autocomplete="current-password">
+    <label for="gate-input" id="gate-label"></label>
+    <input id="gate-input" type="email" required autocomplete="email">
     <button type="submit" disabled></button>
     <p id="gate-msg" role="status" aria-live="polite"></p>
-    <button type="button" id="gate-retry" hidden></button>
+    <button type="button" id="gate-out" hidden></button>
   </form>
 </main>
-<script src="hub.config.js?v=314c6693c3"></script>
-<script src="gate.js?v=9a3ee86422"></script>
+<script src="hub.config.js?v=d0247a96d0"></script>
+<script src="chassis/hub-core.js?v=e350e37286"></script>
+<script src="chassis/gate-key.js?v=df788c6451"></script>
 </body>
 </html>

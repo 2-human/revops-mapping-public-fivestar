@@ -51,8 +51,8 @@
   var pending = null;
   function view(v) {
     var m = (P.VIEWS || {})[v] || {}, html = (P.html || {})[v] || '';
-    document.getElementById('app-main').classList.add('flush');
-    pending = v;
+    /* drawn offscreen for the search index (M15): markup only, no class on main and no hook armed */
+    if (!(Hub.search && Hub.search.drawing && Hub.search.drawing())) { document.getElementById('app-main').classList.add('flush'); pending = v; }
     return '<div class="ph-scope hp"><div class="toolbar"><span class="tb-title">' + esc(m.title || v) + '</span>' + (m.tbBadge ? '<span class="tb-badge">' + esc(m.tbBadge) + '</span>' : '') + (m.sub ? '<span class="tb-sub">' + esc(m.sub) + '</span>' : '') +
       (m.open ? '<a class="tb-open" href="' + esc(m.open) + '" target="_blank" rel="noopener">' + esc(m.openLabel || Hub.t('phOpen')) + '</a>' : '') + (m.infoPane && P.sitepane ? '<button type="button" class="tb-btn"' + Hub.parts.ref('pitch-info', v) + '>' + esc(Hub.t('phInfo')) + '</button>' : '') + '</div><section class="view" id="view-' + esc(v) + '">' + html + '</section></div>';
   }

@@ -1,0 +1,42 @@
+/* M14 public view (since 1.5.0): the panel in the hub, the loader while a copy is made, and the public page (chassis/view.html).
+ * Every value is a --hub-* token, so both follow the hub's look, light and dark. */
+.pv-foot{font-size:12px;padding:0}
+.pv-foot:disabled{color:var(--hub-mute);text-decoration:none;cursor:default}
+.pv-panel{background:var(--hub-card);border:1px solid var(--hub-line);border-radius:10px;padding:12px 14px;margin:0 0 16px;max-width:72ch}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-main .pv-panel h2{margin:0;font-size:15px}
+.pv-panel p{margin:8px 0}
+.pv-panel .hint,.pv-public .hint{color:var(--hub-mute);font-size:12.5px}
+.pv-msg{background:var(--hub-accent-soft);border-radius:6px;padding:6px 9px}
+.pv-share{border-top:1px solid var(--hub-line);padding-top:8px;margin-top:8px}
+.pv-link{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--hub-mute)}
+.pv-link input{font:inherit;font-size:12.5px;padding:5px 7px;border:1px solid var(--hub-line);border-radius:6px;background:var(--hub-bg);color:var(--hub-ink);width:100%}
+.pv-do{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pv-go{background:var(--hub-accent);border-color:var(--hub-accent);color:var(--hub-on-accent)}
+.pv-go:hover{background:var(--hub-accent);filter:brightness(1.08)}
+.pv-go:disabled{opacity:.5;cursor:not-allowed}
+.pv-off{color:var(--hub-bad)}
+.pv-pick,.pv-list{list-style:none;margin:6px 0;padding:0;max-height:320px;overflow:auto}
+.pv-pick li{padding:2px 0 2px calc(var(--d,0) * 16px)}
+.pv-list{list-style:disc;padding-left:20px;max-height:200px}
+.pv-warn{background:var(--hub-warn-bg);color:var(--hub-ink);border-radius:6px;padding:8px 10px;font-size:13px}
+.pv-tick{display:flex;gap:6px;align-items:flex-start;font-size:13px}
+.pv-tick input,.pv-pick input{min-width:18px;min-height:18px}
+.pv-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.pv-ov-box{background:var(--hub-card);color:var(--hub-ink);border-radius:12px;padding:20px 22px;max-width:420px;width:100%;box-shadow:0 10px 30px var(--hub-shadow)}
+.pv-ov-h{font-weight:700;margin:0 0 6px;color:var(--hub-head)}.pv-ov-note{margin:0 0 8px;color:var(--hub-mute);font-size:13px}.pv-ov-p{min-height:1.5em;font-variant-numeric:tabular-nums}
+/* the public page: no hub menu; a menu of the set's pages when it has several */
+.pv-public [hidden]{display:none!important}
+.pv-public .app-grid{grid-template-columns:minmax(0,1fr)}
+.pv-public.pv-has-menu .app-grid{grid-template-columns:var(--hub-nav-w) minmax(0,1fr)}
+.pv-menu{background:var(--hub-card);border-right:1px solid var(--hub-line);overflow:auto;padding:10px 10px 40px;min-height:0}
+.pv-menu-head{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mute);padding:6px 6px 4px;margin:0}
+.pv-menu ul{list-style:none;margin:0;padding:0}
+.pv-menu li{padding-left:calc(var(--d,0) * 14px)}
+.pv-menu a{display:block;color:var(--hub-ink);text-decoration:none;padding:5px 6px;border-radius:6px;font-size:13px}
+.pv-menu a:hover{background:var(--hub-soft)}.pv-menu a[aria-current="page"]{background:var(--hub-accent-soft);color:var(--hub-head);font-weight:600}
+.pv-public [data-pd],.pv-public [data-pv]{cursor:pointer}
+.pv-public a[data-pd],.pv-public a[data-pv]{color:var(--hub-accent);text-decoration:underline;text-underline-offset:2px}
+.pv-public .pv-note{margin-top:28px;color:var(--hub-mute);font-size:12px}
+@media (max-width:760px){.pv-public.pv-has-menu .app-grid{grid-template-columns:minmax(0,1fr)}.pv-menu{border-right:0;border-bottom:1px solid var(--hub-line);max-height:40vh;padding-bottom:10px}}
+@media print{.pv-menu,.pv-public .bar-right,.pv-panel,.pv-foot{display:none!important}.pv-public .app-grid{display:block}}

@@ -1,9 +1,10 @@
-/* Five Star CRM design hub: the thin config (library/features/hub-chassis 1.2.0). Identity, tokens, labels, file lists and
+/* Five Star CRM design hub: the thin config (library/features/hub-chassis 1.6.0). Identity, tokens, labels, file lists and
  * storage prefix, nothing else. Navigation, text and figures are in data/; layout is in views.js; the rest of the look is in
  * skin.css. This file is public: it names no system and no person.
  *
- * The one ordered file list: locally gate.js loads data, then views, as files; on the public mirror
- * tools/fivestar-hub/publish.sh encrypts exactly data + views into data/bundle.enc and gate.js runs them from there. */
+ * The one ordered file list: locally the chassis loads data, then views, as files; on the public mirror
+ * tools/fivestar-hub/publish.sh encrypts exactly data + views into data/bundle.enc and chassis/gate-key.js runs them from
+ * there. `after` files (the answers store and the assistant) are public page code: they hold no data. */
 window.HUB_CONFIG = {
   id: 'fivestar-hub',
   title: 'Five Star · CRM Design Hub',
@@ -28,11 +29,16 @@ window.HUB_CONFIG = {
   },
   chips: [{ text: 'Working draft' }],
   storage: { prefix: 'fs-hub' },
-  modules: ['group-filter', 'charts'],
-  data: ['review.config.js', 'data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/hub.js'],
-  views: ['feedback.js', 'views.js'],
+  skin: 'skin.css?v=ac114d23b2',
+  modules: ['group-filter', 'charts', 'page-trail'],
+  data: ['data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/hub.js'],
+  views: ['views.js'],
+  /* the answers store (Firestore hubs/fivestar/answers + notes) and the hub assistant (tools/fivestar-assistant): on the
+   * published hub the assistant talks to Cloud Run and answers signed-in accounts only; on a local preview, 127.0.0.1:8790 */
+  after: ['store.js?v=9d1db937e2', 'assistant.config.js?v=5767f1d594', 'assistant.js?v=7ad6280091'],
+  gate: { scripts: ['firebase-config.js?v=2d9c421767', 'chassis/gate-store.js?v=b78bd1ad9e'], keyDoc: 'hubs/fivestar/meta/gate', roles: ['admin', 'team', 'client'] },
   labels: {
-    /* the sign-in gate (gate.js): the only words a signed-out visitor sees, so they live here, not in the bundle */
+    /* the sign-in gate (chassis/gate-key.js): the only words a signed-out visitor sees, so they live here, not in the bundle */
     gateTitle: 'CRM Design Hub',
     gatePrompt: 'Five Star · sign in with your work email. We send you a link that opens the hub.',
     gateEmail: 'Work email',
@@ -46,37 +52,14 @@ window.HUB_CONFIG = {
     gateSignOut: 'Sign out',
     gateOpenFailed: 'The hub could not be opened. Reload the page, or sign out and in again.',
     gateUnavailable: 'The hub is not available right now.',
-    signInConfirmEmail: 'Confirm your email address to finish signing in',
-    /* the account line and the Answer tab (feedback.js, answers.js) */
-    acctSignedIn: 'Signed in as {email}',
-    acctSignIn: 'Sign in',
-    acctSignOut: 'Sign out',
-    acctTitle: 'Your account',
-    acctRole: 'Access',
-    acctEmail: 'Email',
-    acctNone: 'This account has no access to the hub.',
-    acctLocal: 'This copy of the hub runs without accounts.',
-    roleAdmin: 'Admin: comments, answers and the account list',
-    roleTeam: 'Team: comments and answers',
-    roleClient: 'Client: read the hub and answer the questions',
+    gateConfirmEmail: 'Confirm your email address to finish signing in',
+    gateSignedIn: 'Signed in as {email}',
+    /* the question drawer's answer tab (views.js, store.js): answers are given in the assistant */
     qaTab: 'Answer',
-    qaLabel: 'Your answer',
+    qaNone: 'No answer yet. Open the assistant (bottom right) and tell it your answer; it saves it here after you confirm.',
+    qaBy: 'Saved by {name} on {date}',
+    qaAnswered: 'Answer saved',
     qaFiles: 'Files',
-    qaAddFiles: 'Add files',
-    qaSave: 'Save answer',
-    qaSaved: 'Saved',
-    qaSaving: 'Saving…',
-    qaSaveFailed: 'That could not be saved. Check the connection and try again.',
-    qaRemove: 'Remove',
-    qaBy: 'Last saved by {name} on {date}',
-    qaNone: 'No answer yet.',
-    qaSignIn: 'Sign in to answer this question.',
-    qaNoRole: 'This account cannot answer questions.',
-    qaLocal: 'Answers saved here stay in this browser.',
-    qaTooBig: '{name} is over 50 MB and was not added.',
-    qaAnswered: 'Answered',
-    siSend: 'Email me a sign-in link',
-    siNote: 'The link opens the hub signed in.',
     /* chassis words that differ from its defaults */
     groupFilter: 'Filter by brand'
   }
