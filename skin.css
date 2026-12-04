@@ -354,3 +354,12 @@ td.sep { background:var(--bg-2); font-size:11.5px; text-transform:uppercase; let
 
 /* ─── a saved answer on its question (views.js answerTab, store.js) ─── */
 .qa-answer { border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:0 0 10px; } .qa-answer p { margin:0 0 8px; overflow-wrap:anywhere; }
+
+/* ─── Settings › Users (users.js) ─── */
+.users-form { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:0 0 16px; background:#fff; }
+.users-form h3 { margin:0 0 10px; }
+.users-fields { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
+.users-fields label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--ink-2); flex:1 1 200px; min-width:0; }
+.users-fields input, .users-fields select { font:inherit; font-size:13.5px; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); min-width:0; }
+.users-form .note { margin:10px 0 0; }
+tr.users-off td { color:var(--mute); }
