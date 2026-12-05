@@ -31,7 +31,7 @@ window.HUB_CONFIG = {
   storage: { prefix: 'fs-hub' },
   skin: 'skin.css?v=ad45cc48ec',
   modules: ['group-filter', 'charts', 'page-trail'],
-  data: ['data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/review.js', 'data/inventory.js', 'data/landing.js', 'data/keywords.js', 'data/sitemap.js', 'data/newsletter.js', 'data/hub.js'],
+  data: ['data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/review.js', 'data/inventory.js', 'data/landing.js', 'data/keywords.js', 'data/sitemap.js', 'data/newsletter.js', 'data/cluster.js', 'data/hub.js'],
   views: ['views.js'],
   /* the answers store (Firestore hubs/fivestar/answers + notes) and the hub assistant (tools/fivestar-assistant): on the
    * published hub the assistant talks to Cloud Run and answers signed-in accounts only; on a local preview, 127.0.0.1:8790 */
