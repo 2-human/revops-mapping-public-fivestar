@@ -31,11 +31,11 @@ window.HUB_CONFIG = {
   storage: { prefix: 'fs-hub' },
   skin: 'skin.css?v=ad45cc48ec',
   modules: ['group-filter', 'charts', 'page-trail'],
-  data: ['data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/review.js', 'data/hub.js'],
+  data: ['data/pages.js', 'data/entities.js', 'data/topics.js', 'data/org.js', 'data/board.js', 'data/design.js', 'data/portal.js', 'data/review.js', 'data/inventory.js', 'data/hub.js'],
   views: ['views.js'],
   /* the answers store (Firestore hubs/fivestar/answers + notes) and the hub assistant (tools/fivestar-assistant): on the
    * published hub the assistant talks to Cloud Run and answers signed-in accounts only; on a local preview, 127.0.0.1:8790 */
-  after: ['store.js?v=7bee00fd86', 'assistant.config.js?v=5767f1d594', 'assistant.js?v=7ad6280091', 'users.js?v=78b6a32e9d'],
+  after: ['store.js?v=7bee00fd86', 'assistant.config.js?v=5767f1d594', 'assistant.js?v=7ad6280091', 'users.js?v=78b6a32e9d', 'content.js?v=7419404ceb'],
   gate: { scripts: ['firebase-config.js?v=2d9c421767', 'chassis/gate-store.js?v=b78bd1ad9e'], keyDoc: 'hubs/fivestar/meta/gate', roles: ['admin', 'team', 'client'] },
   labels: {
     /* the sign-in gate (chassis/gate-key.js): the only words a signed-out visitor sees, so they live here, not in the bundle */
