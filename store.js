@@ -58,6 +58,7 @@
     }, function (e) { console.error('[store] answers', e); });
     Fs.onSnapshot(Fs.query(Fs.collection(FS.db, ROOT + '/notes'), Fs.orderBy('timestamp')), function (snap) {
       notes = []; snap.forEach(function (d) { var x = d.data(); x.id = d.id; notes.push(x); });
+      H.render();   /* the content review (Settings › Content review) shows decisions kept as notes */
     }, function (e) { console.error('[store] notes', e); });
   }, function (e) { console.error('[store]', e); });
 })();

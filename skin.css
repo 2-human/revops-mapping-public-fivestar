@@ -363,3 +363,9 @@ td.sep { background:var(--bg-2); font-size:11.5px; text-transform:uppercase; let
 .users-fields input, .users-fields select { font:inherit; font-size:13.5px; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); min-width:0; }
 .users-form .note { margin:10px 0 0; }
 tr.users-off td { color:var(--mute); }
+
+/* Settings › Content review: the decision buttons in the last column */
+.rv-acts { display: flex; flex-direction: column; gap: 4px; min-width: 84px; margin-top: 4px; }
+.rv-btn { font: inherit; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line, #e2e7ec); border-radius: 6px; background: #fff; cursor: pointer; text-align: left; }
+.rv-btn:hover { border-color: var(--accent, #1f6feb); color: var(--accent, #1f6feb); }
+.rv-btn:disabled { opacity: .5; cursor: default; }
